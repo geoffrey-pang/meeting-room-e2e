@@ -1,5 +1,9 @@
 import { defineConfig } from "@playwright/test";
 
+// Chromium builds its process singleton socket under TMPDIR; the Linux sun_path
+// limit is 107 chars, so a long session TMPDIR breaks headed/full Chromium.
+process.env.TMPDIR = "/tmp";
+
 export default defineConfig({
   testDir: "./tests",
   fullyParallel: false,
