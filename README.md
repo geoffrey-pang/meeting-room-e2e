@@ -29,10 +29,12 @@ docker compose down
 ## 端到端验证
 
 ```bash
-npm install
+npm ci
 npm run stack:up
 npm run test:e2e
 npm run stack:down
 ```
 
-测试覆盖会议室查询、预约成功和时间冲突拦截。
+测试覆盖会议室查询、预约成功、时间冲突拦截，以及取消预约全流程：
+确认界面信息、关闭确认不删除、取消后列表消失、时段释放、重新预约、
+重复删除 404、非法 ID 400 和取消隔离性。
